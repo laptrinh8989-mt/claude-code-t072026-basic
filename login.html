@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              bg: '#090A14',
+              card: '#12131F',
+              border: '#1E2035',
+              input: '#161829',
+            },
+            primary: {
+              DEFAULT: '#DF6B33',
+              hover: '#E8813F',
+              glow: 'rgba(223,107,51,0.15)',
+            },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #090A14;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-heading { font-family: 'Poppins', sans-serif; }
+
+    /* Glow ring on focus */
+    .input-glow:focus {
+      box-shadow: 0 0 0 3px rgba(223, 107, 51, 0.25);
+      border-color: #DF6B33;
+    }
+
+    /* Custom checkbox */
+    .ck-box {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #1E2035;
+      border-radius: 4px;
+      background: #161829;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .ck-box:checked {
+      background: #DF6B33;
+      border-color: #DF6B33;
+    }
+    .ck-box:checked::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 5px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .ck-box:focus-visible {
+      box-shadow: 0 0 0 3px rgba(223, 107, 51, 0.25);
+    }
+
+    /* Smooth button press */
+    .btn-press:active { transform: scale(0.97); }
+
+    /* Subtle animated gradient behind the card */
+    .hero-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(223,107,51,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Password toggle */
+    #togglePw { transition: opacity 0.15s; }
+
+    /* Error state for inputs */
+    .input-error {
+      border-color: #EF4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+    }
+    .input-success {
+      border-color: #22C55E !important;
+    }
+
+    /* Shake animation on error */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 50%, 90% { transform: translateX(-4px); }
+      30%, 70% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+  </style>
+</head>
+
+<body class="min-h-[100dvh] flex items-start sm:items-center justify-center px-4 py-8 sm:py-12 sm:px-6 lg:px-8 relative">
+
+  <!-- Background glow -->
+  <div class="hero-glow"></div>
+
+  <!-- Card -->
+  <div class="relative z-10 w-full max-w-md">
+
+    <!-- Logo / Brand -->
+    <div class="flex flex-col items-center mb-8">
+      <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+        <i data-lucide="hexagon" class="w-7 h-7 text-primary"></i>
+      </div>
+      <h1 class="font-heading text-3xl font-extrabold text-white tracking-tight">Welcome back</h1>
+      <p class="text-gray-400 text-sm mt-1.5">Sign in to your account to continue</p>
+    </div>
+
+    <!-- Social logins -->
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <button type="button"
+        class="btn-press flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-input transition-colors text-sm text-gray-300">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        <span class="hidden sm:inline">Google</span>
+      </button>
+
+      <button type="button"
+        class="btn-press flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-input transition-colors text-sm text-gray-300">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span class="hidden sm:inline">GitHub</span>
+      </button>
+
+      <button type="button"
+        class="btn-press flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-input transition-colors text-sm text-gray-300">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span class="hidden sm:inline">Facebook</span>
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="flex items-center gap-4 mb-6">
+      <div class="flex-1 h-px bg-dark-border"></div>
+      <span class="text-xs text-gray-500 uppercase tracking-widest font-medium">or</span>
+      <div class="flex-1 h-px bg-dark-border"></div>
+    </div>
+
+    <!-- Form card -->
+    <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/30">
+
+      <form id="loginForm" novalidate>
+
+        <!-- Email -->
+        <div class="mb-5">
+          <label for="email" class="block text-sm font-medium text-gray-300 mb-1.5">Email address</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="mail" class="w-4.5 h-4.5 w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              class="input-glow w-full pl-11 pr-4 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+          </div>
+          <p id="emailError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-5">
+          <label for="password" class="block text-sm font-medium text-gray-300 mb-1.5">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="lock" class="w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              class="input-glow w-full pl-11 pr-11 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+            <button
+              type="button"
+              id="togglePw"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-500 hover:text-gray-300 transition-colors"
+              aria-label="Toggle password visibility"
+            >
+              <i data-lucide="eye" id="iconEye" class="w-[18px] h-[18px]"></i>
+              <i data-lucide="eye-off" id="iconEyeOff" class="w-[18px] h-[18px] hidden"></i>
+            </button>
+          </div>
+          <p id="passwordError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Remember me + Forgot -->
+        <div class="flex items-center justify-between mb-6">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" class="ck-box" id="remember" />
+            <span class="text-sm text-gray-400">Remember me</span>
+          </label>
+          <a href="#" class="text-sm text-primary hover:text-primary-hover transition-colors font-medium">
+            Forgot password?
+          </a>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn-press w-full py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm tracking-wide transition-all shadow-lg shadow-primary/20 hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-dark-card"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <!-- Sign up link -->
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Don't have an account?
+        <a href="register.html" class="text-primary hover:text-primary-hover font-medium transition-colors">Create one</a>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-xs text-gray-600 mt-8">
+      By continuing, you agree to our
+      <a href="#" class="underline hover:text-gray-400 transition-colors">Terms of Service</a>
+      and
+      <a href="#" class="underline hover:text-gray-400 transition-colors">Privacy Policy</a>.
+    </p>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Password toggle
+    const toggleBtn = document.getElementById('togglePw');
+    const pwInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('iconEye');
+    const eyeOffIcon = document.getElementById('iconEyeOff');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = pwInput.type === 'password';
+      pwInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.classList.toggle('hidden');
+      eyeOffIcon.classList.toggle('hidden');
+    });
+
+    // ---------- Validation ----------
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    // RFC-friendly email regex
+    const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    function showError(target, errorEl, message) {
+      errorEl.querySelector('span').textContent = message;
+      errorEl.classList.remove('hidden');
+      target.classList.remove('input-success');
+      target.classList.add('input-error');
+      // re-trigger shake animation
+      target.classList.remove('shake');
+      void target.offsetWidth;
+      target.classList.add('shake');
+      lucide.createIcons();
+    }
+
+    function clearError(target, errorEl) {
+      errorEl.classList.add('hidden');
+      target.classList.remove('input-error', 'shake');
+      target.classList.add('input-success');
+    }
+
+    function validateEmail(showMsg = true) {
+      const value = emailInput.value.trim();
+      if (!value) {
+        if (showMsg) showError(emailInput, emailError, 'Email is required');
+        return false;
+      }
+      if (!EMAIL_RE.test(value)) {
+        if (showMsg) showError(emailInput, emailError, 'Invalid email address');
+        return false;
+      }
+      clearError(emailInput, emailError);
+      return true;
+    }
+
+    function validatePassword(showMsg = true) {
+      const value = pwInput.value;
+      if (!value) {
+        if (showMsg) showError(pwInput, passwordError, 'Password is required');
+        return false;
+      }
+      clearError(pwInput, passwordError);
+      return true;
+    }
+
+    // Live validation on blur/typing
+    emailInput.addEventListener('blur', () => {
+      if (emailInput.value.trim()) validateEmail(true);
+    });
+    emailInput.addEventListener('input', () => {
+      if (emailInput.classList.contains('input-error')) validateEmail(false);
+    });
+
+    pwInput.addEventListener('blur', () => {
+      if (pwInput.value) validatePassword(true);
+    });
+    pwInput.addEventListener('input', () => {
+      if (pwInput.classList.contains('input-error')) validatePassword(false);
+    });
+
+    // Submit handler
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailOk = validateEmail(true);
+      const passwordOk = validatePassword(true);
+
+      if (!emailOk || !passwordOk) {
+        // focus first invalid
+        if (!emailOk) emailInput.focus();
+        else pwInput.focus();
+        return;
+      }
+
+      // ✅ Validation passed — submit logic here
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin inline"></i> Signing in...';
+      submitBtn.disabled = true;
+      lucide.createIcons();
+
+      // Simulate request
+      setTimeout(() => {
+        submitBtn.innerHTML = 'Sign In';
+        submitBtn.disabled = false;
+        lucide.createIcons();
+        alert('Signed in successfully (demo).');
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
