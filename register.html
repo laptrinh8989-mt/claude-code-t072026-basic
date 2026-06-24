@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              bg: '#090A14',
+              card: '#12131F',
+              border: '#1E2035',
+              input: '#161829',
+            },
+            primary: {
+              DEFAULT: '#DF6B33',
+              hover: '#E8813F',
+              glow: 'rgba(223,107,51,0.15)',
+            },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #090A14;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-heading { font-family: 'Poppins', sans-serif; }
+
+    /* Glow ring on focus */
+    .input-glow:focus {
+      box-shadow: 0 0 0 3px rgba(223, 107, 51, 0.25);
+      border-color: #DF6B33;
+    }
+
+    /* Custom checkbox */
+    .ck-box {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #1E2035;
+      border-radius: 4px;
+      background: #161829;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .ck-box:checked {
+      background: #DF6B33;
+      border-color: #DF6B33;
+    }
+    .ck-box:checked::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 5px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .ck-box:focus-visible {
+      box-shadow: 0 0 0 3px rgba(223, 107, 51, 0.25);
+    }
+    .ck-box.error {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    /* Smooth button press */
+    .btn-press:active { transform: scale(0.97); }
+
+    /* Subtle animated gradient behind the card */
+    .hero-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(223,107,51,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Error state for inputs */
+    .input-error {
+      border-color: #EF4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+    }
+    .input-success {
+      border-color: #22C55E !important;
+    }
+
+    /* Shake animation on error */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 50%, 90% { transform: translateX(-4px); }
+      30%, 70% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* Custom select arrow */
+    select {
+      background-image: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-[100dvh] flex items-start sm:items-center justify-center px-4 py-8 sm:py-12 sm:px-6 lg:px-8 relative">
+
+  <!-- Background glow -->
+  <div class="hero-glow"></div>
+
+  <!-- Card -->
+  <div class="relative z-10 w-full max-w-md">
+
+    <!-- Logo / Brand -->
+    <div class="flex flex-col items-center mb-8">
+      <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+        <i data-lucide="user-plus" class="w-6 h-6 text-primary"></i>
+      </div>
+      <h1 class="font-heading text-3xl font-extrabold text-white tracking-tight">Create an account</h1>
+      <p class="text-gray-400 text-sm mt-1.5">Join us today — it's quick and easy</p>
+    </div>
+
+    <!-- Social signups -->
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <button type="button"
+        class="btn-press flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-input transition-colors text-sm text-gray-300">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        <span class="hidden sm:inline">Google</span>
+      </button>
+
+      <button type="button"
+        class="btn-press flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-input transition-colors text-sm text-gray-300">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span class="hidden sm:inline">GitHub</span>
+      </button>
+
+      <button type="button"
+        class="btn-press flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-input transition-colors text-sm text-gray-300">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span class="hidden sm:inline">Facebook</span>
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="flex items-center gap-4 mb-6">
+      <div class="flex-1 h-px bg-dark-border"></div>
+      <span class="text-xs text-gray-500 uppercase tracking-widest font-medium">or</span>
+      <div class="flex-1 h-px bg-dark-border"></div>
+    </div>
+
+    <!-- Form card -->
+    <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/30">
+
+      <form id="registerForm" novalidate>
+
+        <!-- Full name -->
+        <div class="mb-4">
+          <label for="fullname" class="block text-sm font-medium text-gray-300 mb-1.5">
+            Full name <span class="text-primary">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="user" class="w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="fullname"
+              type="text"
+              placeholder="John Doe"
+              autocomplete="name"
+              class="input-glow w-full pl-11 pr-4 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+          </div>
+          <p id="fullnameError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label for="email" class="block text-sm font-medium text-gray-300 mb-1.5">
+            Email address <span class="text-primary">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="mail" class="w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              class="input-glow w-full pl-11 pr-4 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+          </div>
+          <p id="emailError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Phone + Gender (responsive 2 cols on sm+) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <!-- Phone -->
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-300 mb-1.5">Phone</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <i data-lucide="phone" class="w-[18px] h-[18px] text-gray-500"></i>
+              </div>
+              <input
+                id="phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="0123456789"
+                autocomplete="tel"
+                class="input-glow w-full pl-11 pr-4 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+              />
+            </div>
+            <p id="phoneError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Gender -->
+          <div>
+            <label for="gender" class="block text-sm font-medium text-gray-300 mb-1.5">Gender</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <i data-lucide="users" class="w-[18px] h-[18px] text-gray-500"></i>
+              </div>
+              <select
+                id="gender"
+                class="input-glow w-full pl-11 pr-10 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white outline-none transition-all appearance-none cursor-pointer"
+              >
+                <option value="" class="bg-dark-card">Select...</option>
+                <option value="male" class="bg-dark-card">Male</option>
+                <option value="female" class="bg-dark-card">Female</option>
+                <option value="other" class="bg-dark-card">Other</option>
+                <option value="prefer-not-to-say" class="bg-dark-card">Prefer not to say</option>
+              </select>
+              <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none">
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="mb-4">
+          <label for="address" class="block text-sm font-medium text-gray-300 mb-1.5">Address</label>
+          <div class="relative">
+            <div class="absolute top-3 left-0 pl-3.5 flex items-start pointer-events-none">
+              <i data-lucide="map-pin" class="w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="address"
+              type="text"
+              placeholder="123 Main St, City, Country"
+              autocomplete="street-address"
+              class="input-glow w-full pl-11 pr-4 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label for="password" class="block text-sm font-medium text-gray-300 mb-1.5">
+            Password <span class="text-primary">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="lock" class="w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="password"
+              type="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              class="input-glow w-full pl-11 pr-11 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+            <button
+              type="button"
+              data-toggle="password"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-500 hover:text-gray-300 transition-colors"
+              aria-label="Toggle password visibility"
+            >
+              <i data-lucide="eye" class="w-[18px] h-[18px] eye-show"></i>
+              <i data-lucide="eye-off" class="w-[18px] h-[18px] eye-hide hidden"></i>
+            </button>
+          </div>
+          <p id="passwordError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="mb-5">
+          <label for="confirmPassword" class="block text-sm font-medium text-gray-300 mb-1.5">
+            Confirm password <span class="text-primary">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i data-lucide="shield-check" class="w-[18px] h-[18px] text-gray-500"></i>
+            </div>
+            <input
+              id="confirmPassword"
+              type="password"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              class="input-glow w-full pl-11 pr-11 py-3 bg-dark-input border border-dark-border rounded-xl text-sm text-white placeholder-gray-500 outline-none transition-all"
+            />
+            <button
+              type="button"
+              data-toggle="confirmPassword"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-500 hover:text-gray-300 transition-colors"
+              aria-label="Toggle password visibility"
+            >
+              <i data-lucide="eye" class="w-[18px] h-[18px] eye-show"></i>
+              <i data-lucide="eye-off" class="w-[18px] h-[18px] eye-hide hidden"></i>
+            </button>
+          </div>
+          <p id="confirmPasswordError" class="hidden text-red-400 text-xs mt-1.5 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Terms checkbox -->
+        <div class="mb-6">
+          <label class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="ck-box mt-0.5" id="terms" />
+            <span class="text-sm text-gray-400 leading-snug">
+              I agree to the
+              <a href="#" class="text-primary hover:text-primary-hover font-medium transition-colors">Terms of Service</a>
+              and
+              <a href="#" class="text-primary hover:text-primary-hover font-medium transition-colors">Privacy Policy</a>.
+            </span>
+          </label>
+          <p id="termsError" class="hidden text-red-400 text-xs mt-1.5 ml-7 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn-press w-full py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm tracking-wide transition-all shadow-lg shadow-primary/20 hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-dark-card"
+        >
+          Create Account
+        </button>
+      </form>
+
+      <!-- Sign in link -->
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Already have an account?
+        <a href="login.html" class="text-primary hover:text-primary-hover font-medium transition-colors">Back to sign in</a>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-xs text-gray-600 mt-8">
+      Need help?
+      <a href="#" class="underline hover:text-gray-400 transition-colors">Contact support</a>.
+    </p>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // ---------- Password toggle (generic, supports multiple fields) ----------
+    document.querySelectorAll('[data-toggle]').forEach((btn) => {
+      const targetId = btn.getAttribute('data-toggle');
+      const input = document.getElementById(targetId);
+      btn.addEventListener('click', () => {
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        btn.querySelector('.eye-show').classList.toggle('hidden');
+        btn.querySelector('.eye-hide').classList.toggle('hidden');
+      });
+    });
+
+    // ---------- Validation ----------
+    const form = document.getElementById('registerForm');
+
+    const fields = {
+      fullname: document.getElementById('fullname'),
+      email: document.getElementById('email'),
+      phone: document.getElementById('phone'),
+      password: document.getElementById('password'),
+      confirmPassword: document.getElementById('confirmPassword'),
+      terms: document.getElementById('terms'),
+    };
+
+    const errors = {
+      fullname: document.getElementById('fullnameError'),
+      email: document.getElementById('emailError'),
+      phone: document.getElementById('phoneError'),
+      password: document.getElementById('passwordError'),
+      confirmPassword: document.getElementById('confirmPasswordError'),
+      terms: document.getElementById('termsError'),
+    };
+
+    const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const PHONE_RE = /^\d{10}$/;
+
+    function showError(target, errorEl, message) {
+      errorEl.querySelector('span').textContent = message;
+      errorEl.classList.remove('hidden');
+      target.classList.remove('input-success');
+      target.classList.add('input-error', 'shake');
+      void target.offsetWidth;
+      target.classList.remove('shake');
+      lucide.createIcons();
+    }
+
+    function clearError(target, errorEl) {
+      errorEl.classList.add('hidden');
+      target.classList.remove('input-error');
+      target.classList.add('input-success');
+    }
+
+    function clearErrorEl(target, errorEl) {
+      errorEl.classList.add('hidden');
+      target.classList.remove('input-error');
+    }
+
+    // -- Validators --
+    function validateFullname(showMsg = true) {
+      const value = fields.fullname.value.trim();
+      if (!value) {
+        if (showMsg) showError(fields.fullname, errors.fullname, 'Full name is required');
+        return false;
+      }
+      if (value.length < 2) {
+        if (showMsg) showError(fields.fullname, errors.fullname, 'Please enter a valid name');
+        return false;
+      }
+      clearError(fields.fullname, errors.fullname);
+      return true;
+    }
+
+    function validateEmail(showMsg = true) {
+      const value = fields.email.value.trim();
+      if (!value) {
+        if (showMsg) showError(fields.email, errors.email, 'Email is required');
+        return false;
+      }
+      if (!EMAIL_RE.test(value)) {
+        if (showMsg) showError(fields.email, errors.email, 'Invalid email address');
+        return false;
+      }
+      clearError(fields.email, errors.email);
+      return true;
+    }
+
+    function validatePhone(showMsg = true) {
+      const value = fields.phone.value.trim();
+      if (!value) {
+        // optional — empty is OK
+        clearErrorEl(fields.phone, errors.phone);
+        return true;
+      }
+      if (!PHONE_RE.test(value)) {
+        if (showMsg) showError(fields.phone, errors.phone, 'Phone must be exactly 10 digits');
+        return false;
+      }
+      clearError(fields.phone, errors.phone);
+      return true;
+    }
+
+    function validatePassword(showMsg = true) {
+      const value = fields.password.value;
+      if (!value) {
+        if (showMsg) showError(fields.password, errors.password, 'Password is required');
+        return false;
+      }
+      if (value.length < 8) {
+        if (showMsg) showError(fields.password, errors.password, 'Password must be at least 8 characters');
+        return false;
+      }
+      clearError(fields.password, errors.password);
+      return true;
+    }
+
+    function validateConfirmPassword(showMsg = true) {
+      const value = fields.confirmPassword.value;
+      if (!value) {
+        if (showMsg) showError(fields.confirmPassword, errors.confirmPassword, 'Please confirm your password');
+        return false;
+      }
+      if (value !== fields.password.value) {
+        if (showMsg) showError(fields.confirmPassword, errors.confirmPassword, 'Passwords do not match');
+        return false;
+      }
+      clearError(fields.confirmPassword, errors.confirmPassword);
+      return true;
+    }
+
+    function validateTerms(showMsg = true) {
+      if (!fields.terms.checked) {
+        if (showMsg) {
+          errors.terms.querySelector('span').textContent = 'You must agree to the terms';
+          errors.terms.classList.remove('hidden');
+          fields.terms.classList.add('error', 'shake');
+          void fields.terms.offsetWidth;
+          fields.terms.classList.remove('shake');
+          lucide.createIcons();
+        }
+        return false;
+      }
+      errors.terms.classList.add('hidden');
+      fields.terms.classList.remove('error');
+      return true;
+    }
+
+    // -- Live validation hooks --
+    function attachLiveValidation(input, validator) {
+      input.addEventListener('blur', () => {
+        if (input.value.trim() || input.type === 'checkbox') validator(true);
+      });
+      input.addEventListener('input', () => {
+        if (input.classList.contains('input-error')) validator(false);
+      });
+    }
+
+    attachLiveValidation(fields.fullname, validateFullname);
+    attachLiveValidation(fields.email, validateEmail);
+    attachLiveValidation(fields.phone, validatePhone);
+    attachLiveValidation(fields.password, validatePassword);
+    attachLiveValidation(fields.confirmPassword, validateConfirmPassword);
+    fields.terms.addEventListener('change', () => {
+      if (fields.terms.classList.contains('error')) validateTerms(true);
+    });
+
+    // -- Submit --
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const results = {
+        fullname: validateFullname(true),
+        email: validateEmail(true),
+        phone: validatePhone(true),
+        password: validatePassword(true),
+        confirmPassword: validateConfirmPassword(true),
+        terms: validateTerms(true),
+      };
+
+      const order = ['fullname', 'email', 'phone', 'password', 'confirmPassword', 'terms'];
+      const firstInvalid = order.find((k) => !results[k]);
+      if (firstInvalid) {
+        if (firstInvalid === 'terms') fields.terms.focus();
+        else fields[firstInvalid].focus();
+        return;
+      }
+
+      // ✅ Validation passed
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin inline"></i> Creating account...';
+      submitBtn.disabled = true;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        submitBtn.innerHTML = 'Create Account';
+        submitBtn.disabled = false;
+        lucide.createIcons();
+        alert('Account created successfully (demo).');
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
